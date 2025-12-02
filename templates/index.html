@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Vita AI – Personal Health Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    />
+</head>
+<body>
+<div class="app-shell">
+    <div class="bg-gradient"></div>
+
+    <div class="chat-card">
+        <!-- TOP: TITLE -->
+        <header class="chat-header">
+            <h1>Vita AI</h1>
+            <p>Your personal health companion</p>
+        </header>
+
+        <!-- HERO: FOX + INTRO + QUICK BUTTONS (CENTERED) -->
+        <section class="hero-top">
+            <div class="avatar-wrap">
+                <div class="avatar-circle">
+                    <span class="avatar-emoji">🦊</span>
+                </div>
+            </div>
+            <p class="hero-text">
+                Hi there! I’m Vita AI, your personal health assistant. How can I help you today?
+            </p>
+
+            <div class="quick-actions">
+                <button class="pill-btn" data-prompt="I want to check my symptoms.">
+                    Symptom Checker
+                </button>
+                <button class="pill-btn" data-prompt="Give me general lifestyle and wellness tips.">
+                    Wellness Tips
+                </button>
+                <button class="pill-btn" data-prompt="Explain when I should NOT self-medicate.">
+                    Medication Safety
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAT AREA -->
+        <main id="chat-messages" class="chat-area">
+            <!-- Messages injected by JS -->
+        </main>
+
+        <!-- INPUT -->
+        <form id="chat-form" class="input-row">
+            <input
+                type="text"
+                id="user-input"
+                autocomplete="off"
+                placeholder="Type your message..."
+            />
+            <button type="submit" id="send-btn">➤</button>
+        </form>
+
+        <!-- DISCLAIMER -->
+        <div class="safety-strip">
+            ⚠ Educational demo only. Not for emergencies or real diagnosis.
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatMessages = document.getElementById("chat-messages");
+    const chatForm = document.getElementById("chat-form");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const quickButtons = document.querySelectorAll(".pill-btn");
+
+    function addMessage(sender, text) {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("bubble");
+        msgDiv.classList.add(sender === "user" ? "bubble-user" : "bubble-bot");
+        msgDiv.innerHTML = text.replace(/\n/g, "<br/>");
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Initial greeting
+    window.addEventListener("load", () => {
+        addMessage(
+            "bot",
+            "Hello, I'm Vita AI. You can tell me your symptoms or ask general health and lifestyle questions."
+        );
+    });
+
+    async function sendMessage(text) {
+        if (!text) return;
+
+        addMessage("user", text);
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = "…";
+
+        try {
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+            addMessage("bot", data.reply || "Sorry, I couldn't respond.");
+        } catch (err) {
+            addMessage(
+                "bot",
+                "There was a problem reaching the server. Please try again."
+            );
+        } finally {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "➤";
+        }
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+        userInput.value = "";
+        userInput.focus();
+        sendMessage(text);
+    });
+
+    // Quick action buttons
+    quickButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const prompt = btn.getAttribute("data-prompt");
+            userInput.value = "";
+            userInput.focus();
+            sendMessage(prompt);
+        });
+    });
+</script>
+</body>
+</html>

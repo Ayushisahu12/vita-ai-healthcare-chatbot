@@ -1,0 +1,133 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good evening"
+      ],
+      "responses": [
+        "Hello, I'm Vita AI, your health assistant. How can I help you today?",
+        "Hi, I'm Vita AI. Tell me your symptoms or health question."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "talk to you later"
+      ],
+      "responses": [
+        "Take care! Remember this is not a substitute for a doctor.",
+        "Goodbye. If symptoms get worse, please see a medical professional."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "that helps"
+      ],
+      "responses": [
+        "You're welcome. Remember, this is general guidance only.",
+        "Glad I could help a bit. Please consult a doctor for proper diagnosis."
+      ]
+    },
+    {
+      "tag": "symptom_check",
+      "patterns": [
+        "I have a headache",
+        "my stomach hurts",
+        "I have fever and cold",
+        "I am coughing a lot",
+        "I feel dizzy",
+        "I have chest pain",
+        "I have sore throat",
+        "my back is hurting",
+        "I don't feel well",
+        "I feel sick",
+        "I am not feeling good"
+      ],
+      "responses": [
+        "Tell me more about your symptoms. Since when? Any other issues?",
+        "I can give general guidance based on your symptoms. Please describe them in detail."
+      ]
+    },
+    {
+      "tag": "lifestyle",
+      "patterns": [
+        "how can I sleep better",
+        "tips for good health",
+        "how to reduce stress",
+        "how to lose weight",
+        "how to gain weight",
+        "how to eat healthy",
+        "wellness tips",
+        "general wellness tips",
+        "give me wellness tips",
+        "give me general lifestyle and wellness tips",
+        "lifestyle tips",
+        "health and wellness tips",
+        "what balanced diet should I have",
+        "balanced diet plan",
+        "what diet should I follow",
+        "recommend a healthy diet",
+        "diet plan for good health",
+        "what should I eat to stay healthy"
+      ],
+      "responses": [
+        "For lifestyle tips, I can give general advice on sleep, diet, and exercise.",
+        "I can share some basic healthy habits. What area do you want to improve: sleep, diet, exercise, or stress?"
+      ]
+    },
+    {
+      "tag": "emergency",
+      "patterns": [
+        "I can't breathe properly",
+        "severe chest pain",
+        "I am bleeding heavily",
+        "I fainted",
+        "unconscious person",
+        "signs of stroke"
+      ],
+      "responses": [
+        "This can be an emergency. Please immediately contact local emergency services or go to the nearest hospital.",
+        "Your safety is the top priority. Seek urgent medical help right now instead of using a chatbot."
+      ]
+    },
+    {
+      "tag": "medication_safety",
+      "patterns": [
+        "medication safety",
+        "medicine safety tips",
+        "tablet safety tips",
+        "is it safe to self medicate",
+        "is it safe to self-medicate",
+        "when should I not self medicate",
+        "when should I not self-medicate",
+        "Explain when I should NOT self-medicate",
+        "should I take medicines on my own",
+        "rules for taking medicines safely"
+      ],
+      "responses": [
+        "I can share some general rules for safe medicine use. I cannot tell you what exact medicine you should take.",
+        "I can give general guidance on when self-medication is risky. For any specific medicine or dose, please ask a doctor."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not sure I understand. I can only give general health information. Please rephrase or consult a doctor.",
+        "I might not be able to help with that. For serious or specific issues, please talk to a healthcare professional."
+      ]
+    }
+  ]
+}
